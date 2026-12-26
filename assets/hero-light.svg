@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="320" viewBox="0 0 880 320" fill="none" role="img" aria-label="Mukesh T — Cloud, DevSecOps and AI Engineer">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="880" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="55%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/><stop offset="65%" stop-color="#0c4a6e"/><stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="arcAmberEmerald" x1="510" y1="145" x2="770" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="arcAi" x1="510" y1="145" x2="640" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="topBeam" x1="0" y1="0" x2="880" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#0284c7"/>
+      <stop offset="56%" stop-color="#7c3aed"/>
+      <stop offset="82%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(650 140) scale(210 145)">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(640 245) scale(165 95)">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(505 135) scale(110 85)">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#d97706" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="bpGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+      <circle cx="0" cy="0" r="1" fill="#94a3b8" opacity="0.55"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="878" height="318" rx="14"/>
+    </clipPath>
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+      @keyframes pulseRing {
+        0% { r: 6; opacity: 0.9; }
+        100% { r: 24; opacity: 0; }
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes dashFlow {
+        to { stroke-dashoffset: -40; }
+      }
+      @keyframes sweep {
+        0% { transform: translateX(-420px); opacity: 0; }
+        18% { opacity: 1; }
+        82% { opacity: 1; }
+        100% { transform: translateX(920px); opacity: 0; }
+      }
+      @keyframes spinSlow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes roleCycle1 {
+        0%, 28% { opacity: 1; transform: translateY(0); }
+        33%, 95% { opacity: 0; transform: translateY(-5px); }
+        100% { opacity: 1; transform: translateY(0); }
+      }
+      @keyframes roleCycle2 {
+        0%, 31% { opacity: 0; transform: translateY(5px); }
+        35%, 61% { opacity: 1; transform: translateY(0); }
+        66%, 100% { opacity: 0; transform: translateY(-5px); }
+      }
+      @keyframes roleCycle3 {
+        0%, 64% { opacity: 0; transform: translateY(5px); }
+        68%, 94% { opacity: 1; transform: translateY(0); }
+        100% { opacity: 0; transform: translateY(-5px); }
+      }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      .ring-a { animation: pulseRing 2.6s ease-out infinite; }
+      .ring-b { animation: pulseRing 2.6s ease-out 0.9s infinite; }
+      .ring-c { animation: pulseRing 2.6s ease-out 1.7s infinite; }
+      .live-dot { animation: pulseDot 1.8s ease-in-out infinite; }
+      .flow-line { stroke-dasharray: 5 5; animation: dashFlow 1.8s linear infinite; }
+      .flow-line-slow { stroke-dasharray: 4 6; animation: dashFlow 2.6s linear infinite; }
+      .beam { animation: sweep 5.5s ease-in-out infinite; }
+      .orbit { transform-origin: 640px 232px; animation: spinSlow 24s linear infinite; }
+      .role1 { animation: roleCycle1 9s ease-in-out infinite; }
+      .role2 { animation: roleCycle2 9s ease-in-out infinite; }
+      .role3 { animation: roleCycle3 9s ease-in-out infinite; }
+      .cursor { animation: blink 0.95s steps(1) infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="880" height="320" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="880" height="320" fill="url(#bpGrid)" opacity="0.68"/>
+    <rect x="0" y="0" width="880" height="320" fill="url(#glowAmber)"/>
+    <rect x="0" y="0" width="880" height="320" fill="url(#glowCyan)"/>
+    <rect x="0" y="0" width="880" height="320" fill="url(#glowViolet)"/>
+
+    <!-- Top glowing scanner rail -->
+    <rect x="0" y="1" width="880" height="2" fill="#cbd5e1" opacity="0.6"/>
+    <rect class="beam" x="0" y="1" width="320" height="2.4" fill="url(#topBeam)"/>
+
+    <!-- Subtle separator framing left narrative vs right topology -->
+    <line x1="432" y1="36" x2="432" y2="286" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 5" opacity="0.7"/>
+
+    <!-- LEFT: Identity & Positioning -->
+    <g transform="translate(38, 38)">
+      <!-- Live status pill -->
+      <rect x="0" y="0" width="306" height="26" rx="13" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1"/>
+      <circle class="live-dot" cx="15" cy="13" r="4" fill="#059669"/>
+      <text x="26" y="17" class="mono" font-size="10.2" font-weight="600" letter-spacing="0.8" fill="#059669">PROD ONLINE</text>
+      <text x="112" y="17" class="mono" font-size="10" fill="#64748b">·</text>
+      <text x="123" y="17" class="mono" font-size="10" letter-spacing="0.5" fill="#334155">CLOUD · DEVSECOPS · AI</text>
+
+      <!-- Main Name -->
+      <text x="0" y="92" class="sans" font-size="52" font-weight="800" letter-spacing="-1.2" fill="url(#titleGrad)">MUKESH T</text>
+
+      <!-- Rotating Role Line (pure CSS animation) -->
+      <rect x="0" y="110" width="376" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="12" y="129.5" class="mono" font-size="11.5" font-weight="700" fill="#0284c7">&gt;</text>
+      <g class="role1">
+        <text x="26" y="129.5" class="mono" font-size="11.5" font-weight="500" fill="#0f172a">Cloud Architect · AWS, Azure &amp; OCI</text>
+      </g>
+      <g class="role2">
+        <text x="26" y="129.5" class="mono" font-size="11.5" font-weight="500" fill="#059669">DevSecOps, Kubernetes &amp; GitOps</text>
+      </g>
+      <g class="role3">
+        <text x="26" y="129.5" class="mono" font-size="11.5" font-weight="500" fill="#7c3aed">AI Cloud Ops · Bedrock &amp; Gemini</text>
+      </g>
+      <rect class="cursor" x="286" y="119" width="6.5" height="12" rx="1" fill="#0284c7"/>
+      <!-- Role slide indicators -->
+      <circle cx="339" cy="125" r="2.6" fill="#0284c7" opacity="0.95"/>
+      <circle cx="349" cy="125" r="2.6" fill="#059669" opacity="0.65"/>
+      <circle cx="359" cy="125" r="2.6" fill="#7c3aed" opacity="0.65"/>
+
+      <!-- Concise Positioning Copy -->
+      <text x="0" y="168" class="sans" font-size="13.5" fill="#334155">Designing fault-tolerant multi-region cloud infrastructure,</text>
+      <text x="0" y="188" class="sans" font-size="13.5" fill="#334155">zero-trust security gates, and AI-automated pipelines.</text>
+
+      <!-- Clean Metadata Chips -->
+      <g transform="translate(0, 212)">
+        <rect x="0" y="0" width="136" height="27" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+        <circle cx="13" cy="13.5" r="3" fill="#d97706"/>
+        <text x="23" y="17.5" class="mono" font-size="10.2" fill="#0f172a">SRM Technologies</text>
+
+        <rect x="144" y="0" width="106" height="27" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+        <circle cx="157" cy="13.5" r="3" fill="#0284c7"/>
+        <text x="167" y="17.5" class="mono" font-size="10.2" fill="#0f172a">Chennai, IN</text>
+
+        <rect x="258" y="0" width="118" height="27" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+        <circle cx="271" cy="13.5" r="3" fill="#7c3aed"/>
+        <text x="281" y="17.5" class="mono" font-size="10.2" fill="#0f172a">VIT Bhopal '26</text>
+      </g>
+    </g>
+
+    <!-- RIGHT: Animated Multi-Region Cloud + AI Topology -->
+    <text x="462" y="48" class="mono" font-size="9.8" font-weight="600" letter-spacing="1.2" fill="#64748b">MULTI-REGION DR · AI TELEMETRY TOPOLOGY</text>
+    <rect x="760" y="34" width="84" height="20" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="0.9" opacity="0.9"/>
+    <text x="802" y="47.5" text-anchor="middle" class="mono" font-size="9.2" font-weight="700" fill="#059669">99.98% HA</text>
+
+    <!-- Arc Paths (cleanly routed BELOW regional text labels!) -->
+    <path id="drArc" d="M 526 122 Q 640 62 754 122" stroke="url(#arcAmberEmerald)" stroke-width="2" class="flow-line" fill="none"/>
+    <path id="aiLeftArc" d="M 516 200 Q 536 234 606 232" stroke="url(#arcAi)" stroke-width="1.6" class="flow-line-slow" fill="none" opacity="0.9"/>
+    <path id="aiRightArc" d="M 674 232 Q 744 234 764 200" stroke="url(#arcAi)" stroke-width="1.6" class="flow-line-slow" fill="none" opacity="0.9"/>
+
+    <!-- Failover badge on top of arc -->
+    <rect x="593" y="75" width="94" height="19" rx="9.5" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+    <text x="640" y="88" text-anchor="middle" class="mono" font-size="8.6" font-weight="600" fill="#0284c7">ROUTE 53 · DR</text>
+
+    <!-- Traveling Data Packets along Bezier curves -->
+    <circle r="4" fill="#0284c7" filter="url(#softGlow)">
+      <animateMotion dur="2.9s" repeatCount="indefinite" path="M 526 122 Q 640 62 754 122"/>
+    </circle>
+    <circle r="3" fill="#d97706" filter="url(#softGlow)">
+      <animateMotion dur="2.9s" begin="1.45s" repeatCount="indefinite" path="M 526 122 Q 640 62 754 122"/>
+    </circle>
+    <circle r="3.4" fill="#7c3aed" filter="url(#softGlow)">
+      <animateMotion dur="3.0s" repeatCount="indefinite" path="M 516 200 Q 536 234 606 232"/>
+    </circle>
+    <circle r="3.4" fill="#059669" filter="url(#softGlow)">
+      <animateMotion dur="3.0s" begin="1.1s" repeatCount="indefinite" path="M 674 232 Q 744 234 764 200"/>
+    </circle>
+
+    <!-- Primary Region: Mumbai -->
+    <circle class="ring-a" cx="516" cy="128" r="10" stroke="#d97706" stroke-width="1.4" fill="none"/>
+    <circle cx="516" cy="128" r="18" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+    <circle cx="516" cy="128" r="6" fill="#d97706"/>
+    <text x="516" y="160" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#0f172a">ap-south-1</text>
+    <text x="516" y="173" text-anchor="middle" class="sans" font-size="9.5" fill="#64748b">Mumbai · Primary</text>
+    <g transform="translate(463, 181)">
+      <rect x="0" y="0" width="32" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="16" y="11" text-anchor="middle" class="mono" font-size="8" fill="#d97706">WAF</text>
+      <rect x="36" y="0" width="32" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="52" y="11" text-anchor="middle" class="mono" font-size="8" fill="#334155">ECS</text>
+      <rect x="72" y="0" width="32" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="88" y="11" text-anchor="middle" class="mono" font-size="8" fill="#334155">RDS</text>
+    </g>
+
+    <!-- DR Region: Singapore -->
+    <circle class="ring-b" cx="764" cy="128" r="10" stroke="#059669" stroke-width="1.4" fill="none"/>
+    <circle cx="764" cy="128" r="18" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+    <circle cx="764" cy="128" r="6" fill="#059669"/>
+    <text x="764" y="160" text-anchor="middle" class="mono" font-size="10.2" font-weight="700" fill="#0f172a">ap-southeast-1</text>
+    <text x="764" y="173" text-anchor="middle" class="sans" font-size="9.5" fill="#64748b">Singapore · DR</text>
+    <g transform="translate(711, 181)">
+      <rect x="0" y="0" width="32" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="16" y="11" text-anchor="middle" class="mono" font-size="8" fill="#059669">EKS</text>
+      <rect x="36" y="0" width="32" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="52" y="11" text-anchor="middle" class="mono" font-size="8" fill="#334155">ALB</text>
+      <rect x="72" y="0" width="32" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.9"/>
+      <text x="88" y="11" text-anchor="middle" class="mono" font-size="8" fill="#334155">R53</text>
+    </g>
+
+    <!-- AI Cloud Inference Core -->
+    <g class="orbit">
+      <circle cx="640" cy="232" r="32" stroke="#7c3aed" stroke-width="1" stroke-dasharray="4 6" opacity="0.65" fill="none"/>
+      <circle cx="640" cy="200" r="2.6" fill="#7c3aed"/>
+      <circle cx="672" cy="232" r="2.2" fill="#0284c7"/>
+    </g>
+    <circle class="ring-c" cx="640" cy="232" r="10" stroke="#7c3aed" stroke-width="1.3" fill="none"/>
+    <circle cx="640" cy="232" r="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+    <!-- 4-point AI spark glyph -->
+    <path d="M640 222 L642.8 229.2 L650 232 L642.8 234.8 L640 242 L637.2 234.8 L630 232 L637.2 229.2 Z" fill="#7c3aed"/>
+    <text x="640" y="268" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#7c3aed">AI INFERENCE CORE</text>
+    <text x="640" y="281" text-anchor="middle" class="mono" font-size="8.6" fill="#64748b">Bedrock · Textract · Gemini · YOLOv8</text>
+  </g>
+
+  <rect x="1" y="1" width="878" height="318" rx="14" stroke="#94a3b8" stroke-width="1.2" fill="none"/>
+</svg>
