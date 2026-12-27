@@ -1,4 +1,5 @@
 from pathlib import Path
+from html import escape
 
 OUT_DIR = Path(__file__).resolve().parent.parent / "assets"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -46,8 +47,73 @@ THEMES = {
 }
 
 
-def build_profile_svg(t: dict) -> str:
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="588" viewBox="0 0 880 588" fill="none" role="img" aria-label="Mukesh T — Live Multi-Region DR Failover Simulation">
+# ---------------------------------------------------------------
+# 1. ANIMATED TYPEWRITING INTRODUCTION (880 x 118)
+# ---------------------------------------------------------------
+def build_intro(t: dict) -> str:
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="118" viewBox="0 0 880 118" fill="none" role="img" aria-label="Hi, I'm Mukesh T — Animated Typewriting Introduction">
+  <defs>
+    <clipPath id="ic"><rect x="0.5" y="0.5" width="879" height="117" rx="12"/></clipPath>
+    <clipPath id="typeMask">
+      <rect x="34" y="18" width="460" height="52">
+        <animate attributeName="width" values="0;460;460" keyTimes="0;0.34;1" dur="5.2s" repeatCount="indefinite"/>
+      </rect>
+    </clipPath>
+    <style>
+      .sans {{ font-family: {F_SANS}; }}
+      .mono {{ font-family: {F_MONO}; }}
+      @keyframes curMove {{
+        0%   {{ transform: translateX(0px); }}
+        34%  {{ transform: translateX(298px); }}
+        100% {{ transform: translateX(298px); }}
+      }}
+      @keyframes blink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+      @keyframes led {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+      @keyframes s1 {{ 0%, 28% {{ opacity: 1; transform: translateY(0); }} 33%, 95% {{ opacity: 0; transform: translateY(-4px); }} 100% {{ opacity: 1; transform: translateY(0); }} }}
+      @keyframes s2 {{ 0%, 31% {{ opacity: 0; transform: translateY(4px); }} 35%, 61% {{ opacity: 1; transform: translateY(0); }} 66%, 100% {{ opacity: 0; transform: translateY(-4px); }} }}
+      @keyframes s3 {{ 0%, 64% {{ opacity: 0; transform: translateY(4px); }} 68%, 94% {{ opacity: 1; transform: translateY(0); }} 100% {{ opacity: 0; transform: translateY(-4px); }} }}
+      .cur-pos {{ animation: curMove 5.2s steps(17, end) infinite; }}
+      .cur-bl  {{ animation: blink 0.8s steps(1) infinite; }}
+      .ld {{ animation: led 1.8s ease-in-out infinite; }}
+      .r1 {{ animation: s1 9s ease-in-out infinite; }}
+      .r2 {{ animation: s2 9s ease-in-out infinite; }}
+      .r3 {{ animation: s3 9s ease-in-out infinite; }}
+    </style>
+  </defs>
+  <g clip-path="url(#ic)">
+    <rect width="880" height="118" fill="{t['bg']}"/>
+    <!-- Subtle top hairline beam -->
+    <line x1="0" y1="1" x2="880" y2="1" stroke="{t['line']}" stroke-width="1"/>
+    <rect x="34" y="0" width="96" height="2.4" rx="1.2" fill="{t['emerald']}"/>
+
+    <!-- Animated typing heading -->
+    <g clip-path="url(#typeMask)">
+      <text x="34" y="59" class="sans" font-size="38" font-weight="800" letter-spacing="-1.0" fill="{t['text']}">Hi, I'm Mukesh T</text>
+    </g>
+    <g class="cur-pos">
+      <rect class="cur-bl" x="34" y="27" width="3.5" height="36" rx="1.5" fill="{t['cyan']}"/>
+    </g>
+
+    <!-- Status chip right -->
+    <rect x="676" y="31" width="170" height="26" rx="13" fill="{t['card']}" stroke="{t['line_hi']}"/>
+    <circle class="ld" cx="692" cy="44" r="3.6" fill="{t['emerald']}"/>
+    <text x="703" y="47.5" class="mono" font-size="9.2" font-weight="600" fill="{t['text2']}">CHENNAI, IN · OPEN</text>
+
+    <!-- Rotating 3-line subtitle -->
+    <text x="34" y="92" class="mono" font-size="12.2" font-weight="700" fill="{t['cyan']}">&gt;</text>
+    <g class="r1"><text x="48" y="92" class="mono" font-size="12.2" fill="{t['text2']}">Cloud &amp; Multi-Region DR Engineer  ·  AWS, Azure &amp; OCI</text></g>
+    <g class="r2"><text x="48" y="92" class="mono" font-size="12.2" fill="{t['emerald']}">DevSecOps Pipelines, Kubernetes &amp; IAM Hardening</text></g>
+    <g class="r3"><text x="48" y="92" class="mono" font-size="12.2" fill="{t['violet']}">Agentic &amp; Applied AI  ·  Bedrock, Gemini &amp; RAG</text></g>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="117" rx="12" stroke="{t['line_hi']}" fill="none"/>
+</svg>'''
+
+
+# ---------------------------------------------------------------
+# 2. LIVE 12s FAULT-INJECTION DR FAILOVER SIMULATION (880 x 316)
+# ---------------------------------------------------------------
+def build_dr_failover(t: dict) -> str:
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="316" viewBox="0 0 880 316" fill="none" role="img" aria-label="Live 12-Second Multi-Region DR Failover Simulation">
   <defs>
     <pattern id="fg" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M24 0H0V24" fill="none" stroke="{t['grid']}" stroke-width="1"/>
@@ -56,12 +122,9 @@ def build_profile_svg(t: dict) -> str:
       <feGaussianBlur stdDeviation="3" result="b"/>
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <clipPath id="pc"><rect x="0.5" y="0.5" width="879" height="587" rx="12"/></clipPath>
+    <clipPath id="dc"><rect x="0.5" y="0.5" width="879" height="315" rx="12"/></clipPath>
     <style>
-      .sans {{ font-family: {F_SANS}; }}
       .mono {{ font-family: {F_MONO}; }}
-
-      /* 12-second synchronized DR Failover State Machine */
       @keyframes pState {{
         0%, 24%   {{ stroke: {t['emerald']}; fill: {t['emerald_bg']}; }}
         28%, 63%  {{ stroke: {t['amber']};   fill: {t['amber_bg']}; }}
@@ -69,10 +132,8 @@ def build_profile_svg(t: dict) -> str:
       }}
       @keyframes pLblOk  {{ 0%,24%{{opacity:1}} 27%,64%{{opacity:0}} 69%,100%{{opacity:1}} }}
       @keyframes pLblDeg {{ 0%,24%{{opacity:0}} 27%,64%{{opacity:1}} 69%,100%{{opacity:0}} }}
-
       @keyframes pRoute  {{ 0%,25%{{opacity:1}} 28%,64%{{opacity:0.16}} 69%,100%{{opacity:1}} }}
       @keyframes dRoute  {{ 0%,25%{{opacity:0.18}} 28%,66%{{opacity:1}} 70%,100%{{opacity:0.18}} }}
-
       @keyframes dBoxAnim {{
         0%, 25%   {{ stroke: {t['cyan']}; fill: {t['card_alt']}; }}
         28%, 66%  {{ stroke: {t['emerald']}; fill: {t['emerald_bg']}; }}
@@ -80,14 +141,10 @@ def build_profile_svg(t: dict) -> str:
       }}
       @keyframes dStd {{ 0%,25%{{opacity:1}} 28%,66%{{opacity:0}} 70%,100%{{opacity:1}} }}
       @keyframes dAct {{ 0%,25%{{opacity:0}} 28%,66%{{opacity:1}} 70%,100%{{opacity:0}} }}
-
       @keyframes log1 {{ 0%,24%{{opacity:1}} 27%,100%{{opacity:0}} }}
       @keyframes log2 {{ 0%,25%{{opacity:0}} 28%,63%{{opacity:1}} 67%,100%{{opacity:0}} }}
       @keyframes log3 {{ 0%,64%{{opacity:0}} 68%,100%{{opacity:1}} }}
-
       @keyframes dash {{ to {{ stroke-dashoffset: -28; }} }}
-      @keyframes dotBeat {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
-
       .pBox {{ animation: pState 12s ease-in-out infinite; }}
       .pOk  {{ animation: pLblOk 12s ease-in-out infinite; }}
       .pDeg {{ animation: pLblDeg 12s ease-in-out infinite; }}
@@ -101,131 +158,142 @@ def build_profile_svg(t: dict) -> str:
       .l1   {{ animation: log1 12s ease-in-out infinite; }}
       .l2   {{ animation: log2 12s ease-in-out infinite; }}
       .l3   {{ animation: log3 12s ease-in-out infinite; }}
-      .beat {{ animation: dotBeat 2.2s ease-in-out infinite; }}
     </style>
   </defs>
 
-  <g clip-path="url(#pc)">
-    <rect width="880" height="588" fill="{t['bg']}"/>
-    <rect width="880" height="320" fill="url(#fg)" opacity="0.85"/>
+  <g clip-path="url(#dc)">
+    <rect width="880" height="316" fill="{t['bg']}"/>
+    <rect width="880" height="316" fill="url(#fg)" opacity="0.85"/>
 
-    <!-- HEADER -->
-    <text x="36" y="42" class="mono" font-size="9" font-weight="700" letter-spacing="1.4" fill="{t['cyan']}">CHAOS SIMULATION · 12s LIVE FAILOVER LOOP</text>
-    <text x="844" y="42" text-anchor="end" class="mono" font-size="9" fill="{t['muted']}">CHENNAI, IN · ROLE-ONLY</text>
-    <text x="34" y="84" class="sans" font-size="40" font-weight="800" letter-spacing="-1.4" fill="{t['text']}">MUKESH T</text>
-    <text x="278" y="80" class="sans" font-size="14" fill="{t['text2']}">Failover is my foundation. Curiosity takes me everywhere else.</text>
+    <text x="36" y="34" class="mono" font-size="9.2" font-weight="700" letter-spacing="1.4" fill="{t['cyan']}">CHAOS SIMULATION · 12s LIVE DR FAILOVER LOOP</text>
+    <text x="844" y="34" text-anchor="end" class="mono" font-size="8.8" fill="{t['muted']}">AWS MULTI-REGION HA · 2h RTO / 24h RPO</text>
 
-    <!-- LIVE FAULT-INJECTION TOPOLOGY STAGE -->
-    <g transform="translate(0, 14)">
-      <!-- Users / WAF -->
-      <rect x="36" y="138" width="128" height="68" rx="9" fill="{t['card']}" stroke="{t['cyan']}" stroke-width="1.5"/>
-      <text x="100" y="166" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="{t['text']}">USERS · WAF</text>
-      <text x="100" y="182" text-anchor="middle" class="mono" font-size="8" fill="{t['cyan']}">HTTPS / TLS 1.3</text>
-      <text x="100" y="195" text-anchor="middle" class="mono" font-size="7.4" fill="{t['muted']}">0 DROPPED</text>
+    <!-- Users / WAF -->
+    <rect x="36" y="102" width="128" height="68" rx="9" fill="{t['card']}" stroke="{t['cyan']}" stroke-width="1.5"/>
+    <text x="100" y="130" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="{t['text']}">USERS · WAF</text>
+    <text x="100" y="146" text-anchor="middle" class="mono" font-size="8" fill="{t['cyan']}">HTTPS / TLS 1.3</text>
+    <text x="100" y="159" text-anchor="middle" class="mono" font-size="7.4" fill="{t['muted']}">0 DROPPED</text>
 
-      <!-- Route 53 Health Check Switch -->
-      <line x1="164" y1="172" x2="236" y2="172" stroke="{t['cyan']}" stroke-width="2"/>
-      <rect x="236" y="142" width="142" height="60" rx="8" fill="{t['card_alt']}" stroke="{t['r53_stroke']}" stroke-width="1.4"/>
-      <text x="307" y="166" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="{t['text']}">ROUTE 53</text>
-      <text x="307" y="181" text-anchor="middle" class="mono" font-size="7.8" fill="{t['text2']}">HEALTH CHECK</text>
-      <text x="307" y="193" text-anchor="middle" class="mono" font-size="7.2" fill="{t['emerald']}">AUTO-FAILOVER</text>
+    <!-- Route 53 -->
+    <line x1="164" y1="136" x2="236" y2="136" stroke="{t['cyan']}" stroke-width="2"/>
+    <rect x="236" y="106" width="142" height="60" rx="8" fill="{t['card_alt']}" stroke="{t['r53_stroke']}" stroke-width="1.4"/>
+    <text x="307" y="130" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="{t['text']}">ROUTE 53</text>
+    <text x="307" y="145" text-anchor="middle" class="mono" font-size="7.8" fill="{t['text2']}">HEALTH CHECK</text>
+    <text x="307" y="157" text-anchor="middle" class="mono" font-size="7.2" fill="{t['emerald']}">AUTO-FAILOVER</text>
 
-      <!-- Traffic Arcs -->
-      <path class="rP" d="M378 160 C446 160 450 120 518 120" stroke="{t['emerald']}" stroke-width="2.4" fill="none"/>
-      <path class="rD" d="M378 184 C446 184 450 226 518 226" stroke="{t['emerald']}" stroke-width="2.4" fill="none"/>
+    <!-- Traffic Arcs & Synchronized Packets -->
+    <path class="rP" d="M378 124 C446 124 450 84 518 84" stroke="{t['emerald']}" stroke-width="2.4" fill="none"/>
+    <path class="rD" d="M378 148 C446 148 450 190 518 190" stroke="{t['emerald']}" stroke-width="2.4" fill="none"/>
+    <circle r="4" fill="{t['cyan']}" filter="url(#fgw)"><animateMotion dur="1.4s" repeatCount="indefinite" path="M164 136 L236 136"/></circle>
+    <circle class="pktP" r="3.8" fill="{t['emerald']}" filter="url(#fgw)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M378 124 C446 124 450 84 518 84"/></circle>
+    <circle class="pktD" r="3.8" fill="{t['emerald']}" filter="url(#fgw)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M378 148 C446 148 450 190 518 190"/></circle>
 
-      <!-- Synchronized live packets (no stray dots at 0,0!) -->
-      <circle r="4" fill="{t['cyan']}" filter="url(#fgw)">
-        <animateMotion dur="1.4s" repeatCount="indefinite" path="M164 172 L236 172"/>
-      </circle>
-      <circle class="pktP" r="3.8" fill="{t['emerald']}" filter="url(#fgw)">
-        <animateMotion dur="1.8s" repeatCount="indefinite" path="M378 160 C446 160 450 120 518 120"/>
-      </circle>
-      <circle class="pktD" r="3.8" fill="{t['emerald']}" filter="url(#fgw)">
-        <animateMotion dur="1.8s" repeatCount="indefinite" path="M378 184 C446 184 450 226 518 226"/>
-      </circle>
+    <!-- Primary Region -->
+    <rect class="pBox" x="518" y="52" width="326" height="66" rx="9" stroke-width="1.8"/>
+    <text x="538" y="78" class="mono" font-size="11" font-weight="800" fill="{t['text']}">ap-south-1 (Primary)</text>
+    <text x="826" y="78" text-anchor="end" class="mono pOk" font-size="8.8" font-weight="800" fill="{t['emerald']}">● HEALTHY</text>
+    <text x="826" y="78" text-anchor="end" class="mono pDeg" font-size="8.8" font-weight="800" fill="{t['amber']}">▲ DEGRADED</text>
+    <text x="538" y="100" class="mono" font-size="8.4" fill="{t['text2']}">ALB · ECS Fargate · RDS Multi-AZ · CloudWatch + SNS</text>
 
-      <!-- Primary Region Box -->
-      <rect class="pBox" x="518" y="88" width="326" height="66" rx="9" stroke-width="1.8"/>
-      <text x="538" y="114" class="mono" font-size="11" font-weight="800" fill="{t['text']}">ap-south-1 (Primary)</text>
-      <text x="826" y="114" text-anchor="end" class="mono pOk" font-size="8.8" font-weight="800" fill="{t['emerald']}">● HEALTHY</text>
-      <text x="826" y="114" text-anchor="end" class="mono pDeg" font-size="8.8" font-weight="800" fill="{t['amber']}">▲ DEGRADED</text>
-      <text x="538" y="136" class="mono" font-size="8.4" fill="{t['text2']}">ALB · ECS Fargate · RDS Multi-AZ · CloudWatch + SNS</text>
+    <!-- DR Region -->
+    <rect class="dBox" x="518" y="156" width="326" height="66" rx="9" stroke-width="1.8"/>
+    <text x="538" y="182" class="mono" font-size="11" font-weight="800" fill="{t['text']}">ap-southeast-1 (DR)</text>
+    <text x="826" y="182" text-anchor="end" class="mono dStd" font-size="8.8" font-weight="800" fill="{t['cyan']}">● STANDBY SYNC</text>
+    <text x="826" y="182" text-anchor="end" class="mono dAct" font-size="8.8" font-weight="800" fill="{t['emerald']}">● ACTIVE TRAFFIC</text>
+    <text x="538" y="204" class="mono" font-size="8.4" fill="{t['text2']}">2h RTO / 24h RPO · Nightly Backup Replication · Route 53</text>
 
-      <!-- DR Region Box -->
-      <rect class="dBox" x="518" y="192" width="326" height="66" rx="9" stroke-width="1.8"/>
-      <text x="538" y="218" class="mono" font-size="11" font-weight="800" fill="{t['text']}">ap-southeast-1 (DR)</text>
-      <text x="826" y="218" text-anchor="end" class="mono dStd" font-size="8.8" font-weight="800" fill="{t['cyan']}">● STANDBY SYNC</text>
-      <text x="826" y="218" text-anchor="end" class="mono dAct" font-size="8.8" font-weight="800" fill="{t['emerald']}">● ACTIVE TRAFFIC</text>
-      <text x="538" y="240" class="mono" font-size="8.4" fill="{t['text2']}">2h RTO / 24h RPO · Nightly Backup Replication · Route 53</text>
-
-      <!-- Synchronized Incident Log Strip -->
-      <rect x="36" y="268" width="808" height="30" rx="6" fill="{t['card']}" stroke="{t['line']}"/>
-      <text x="50" y="287" class="mono l1" font-size="9" fill="{t['emerald']}">[T+00s] PRIMARY HEALTHY — 100% traffic served by ap-south-1 · standby replication synced</text>
-      <text x="50" y="287" class="mono l2" font-size="9" fill="{t['amber']}">[T+04s] FAULT DETECTED — Route 53 flipped active DNS to ap-southeast-1 · zero dropped requests</text>
-      <text x="50" y="287" class="mono l3" font-size="9" fill="{t['cyan']}">[T+09s] RECOVERED — ap-south-1 healthy · automated failback complete · SNS incident closed</text>
-    </g>
-
-    <line x1="36" y1="336" x2="844" y2="336" stroke="{t['line_hi']}"/>
-    <text x="36" y="360" class="mono" font-size="8.8" font-weight="700" letter-spacing="1.4" fill="{t['muted']}">BEYOND FAILOVER — 3 DISCIPLINES I BUILD IN</text>
-
-    <!-- 3 Open-Canvas Pillars (ZERO card boxes, ZERO repetition!) -->
-    <g transform="translate(36, 384)">
-      <circle class="beat" cx="4" cy="-3" r="3" fill="{t['emerald']}"/>
-      <text x="14" y="0" class="mono" font-size="9.4" font-weight="800" fill="{t['emerald']}">01 · SECURE SYSTEMS</text>
-      <text x="0" y="26" class="sans" font-size="13.5" font-weight="700" fill="{t['text']}">AWS IAM &amp; MFA Audit</text>
-      <text x="0" y="44" class="sans" font-size="10.2" fill="{t['text2']}">Full account user audit · MFA enforced</text>
-      <text x="0" y="59" class="sans" font-size="10.2" fill="{t['text2']}">Least-privilege hardening · STS checks</text>
-
-      <text x="0" y="88" class="sans" font-size="13.5" font-weight="700" fill="{t['text']}">ZeroTrust Chat</text>
-      <text x="0" y="106" class="sans" font-size="10.2" fill="{t['text2']}">Continuous auth · device risk engine</text>
-      <text x="0" y="121" class="sans" font-size="10.2" fill="{t['text2']}">WebSocket defense · Top 10 / 600</text>
-    </g>
-
-    <line x1="300" y1="376" x2="300" y2="516" stroke="{t['line']}"/>
-
-    <g transform="translate(322, 384)">
-      <circle class="beat" cx="4" cy="-3" r="3" fill="{t['cyan']}" style="animation-delay:.7s"/>
-      <text x="14" y="0" class="mono" font-size="9.4" font-weight="800" fill="{t['cyan']}">02 · PIPELINES &amp; PLATFORMS</text>
-      <text x="0" y="26" class="sans" font-size="13.5" font-weight="700" fill="{t['text']}">StratosOps IDP</text>
-      <text x="0" y="44" class="sans" font-size="10.2" fill="{t['text2']}">21-step AWS bootstrap (60m → 30s)</text>
-      <text x="0" y="59" class="sans" font-size="10.2" fill="{t['text2']}">Blast Radius S3 teardown · SSL vault</text>
-
-      <text x="0" y="88" class="sans" font-size="13.5" font-weight="700" fill="{t['text']}">DevSecOps CI/CD &amp; GitOps</text>
-      <text x="0" y="106" class="sans" font-size="10.2" fill="{t['text2']}">Gitleaks · Trivy · OWASP ZAP → ECR</text>
-      <text x="0" y="121" class="sans" font-size="10.2" fill="{t['text2']}">Argo CD EKS delivery (15m → &lt;2m)</text>
-    </g>
-
-    <line x1="588" y1="376" x2="588" y2="516" stroke="{t['line']}"/>
-
-    <g transform="translate(610, 384)">
-      <circle class="beat" cx="4" cy="-3" r="3" fill="{t['violet']}" style="animation-delay:1.4s"/>
-      <text x="14" y="0" class="mono" font-size="9.4" font-weight="800" fill="{t['violet']}">03 · AGENTIC &amp; APPLIED AI</text>
-      <text x="0" y="26" class="sans" font-size="13.5" font-weight="700" fill="{t['text']}">DevOps Agent (Dual-Agent)</text>
-      <text x="0" y="44" class="sans" font-size="10.2" fill="{t['text2']}">Infra ⇄ STS Gate ⇄ Deploy FSM</text>
-      <text x="0" y="59" class="sans" font-size="10.2" fill="{t['text2']}">82 files · 93 APIs · 663 tests · 7-layer</text>
-
-      <text x="0" y="88" class="sans" font-size="13.5" font-weight="700" fill="{t['text']}">RBQM AI · RxSync OCR</text>
-      <text x="0" y="106" class="sans" font-size="10.2" fill="{t['text2']}">59.7k rows · RAG + LangChain SQL</text>
-      <text x="0" y="121" class="sans" font-size="10.2" fill="{t['text2']}">Textract + Gemini XML (30m → 30s)</text>
-    </g>
-
-    <!-- Quiet Single-Line Bottom Stamp -->
-    <line x1="36" y1="534" x2="844" y2="534" stroke="{t['line_hi']}"/>
-    <text x="36" y="560" class="mono" font-size="8.6" fill="{t['text2']}">DevOps 10+ mos · Freelance 6 mos · VIT '26 (8.7) · AZ-104 · OCI Pro · SC-900 · AWS CCP</text>
-    <text x="844" y="560" text-anchor="end" class="mono" font-size="8.6" fill="{t['muted']}">Also: BlockDAG · YOLOv8 Drone · ML IDS · #259 · Guinness</text>
+    <!-- Synchronized Incident Log -->
+    <rect x="36" y="248" width="808" height="32" rx="6" fill="{t['card']}" stroke="{t['line']}"/>
+    <text x="50" y="268" class="mono l1" font-size="9" fill="{t['emerald']}">[T+00s] PRIMARY HEALTHY — 100% traffic served by ap-south-1 · standby replication synced</text>
+    <text x="50" y="268" class="mono l2" font-size="9" fill="{t['amber']}">[T+04s] FAULT DETECTED — Route 53 flipped active DNS to ap-southeast-1 · zero dropped requests</text>
+    <text x="50" y="268" class="mono l3" font-size="9" fill="{t['cyan']}">[T+09s] RECOVERED — ap-south-1 healthy · automated failback complete · SNS incident closed</text>
   </g>
-  <rect x="0.5" y="0.5" width="879" height="587" rx="12" stroke="{t['line_hi']}" fill="none"/>
+  <rect x="0.5" y="0.5" width="879" height="315" rx="12" stroke="{t['line_hi']}" fill="none"/>
+</svg>'''
+
+
+# ---------------------------------------------------------------
+# 3. ANIMATED DEVSECOPS PIPELINE (880 x 160) — PLACED RIGHT AFTER FAILOVER!
+# ---------------------------------------------------------------
+def build_pipeline(t: dict) -> str:
+    stages = [
+        ("CODE", "Git / PR", t["cyan"], 0.0),
+        ("GITLEAKS", "Secrets", t["amber"], 0.52),
+        ("TRIVY", "CVE Scan", t["amber"], 1.04),
+        ("OWASP", "DAST/Dep", t["amber"], 1.56),
+        ("ECR", "Registry", t["cyan"], 2.08),
+        ("ARGO CD", "GitOps", t["emerald"], 2.60),
+        ("EKS / ECS", "Runtime", t["emerald"], 3.12),
+        ("OBSERVE", "Loki+SNS", t["violet"], 3.64),
+    ]
+    xs = [64, 171, 278, 385, 492, 599, 706, 813]
+    nodes = []
+    for (title, sub, col, delay), cx in zip(stages, xs):
+        nodes.append(f'''
+    <g>
+      <line x1="{cx}" y1="90" x2="{cx}" y2="104" stroke="{col}" stroke-width="1.3" opacity="0.65"/>
+      <rect x="{cx - 43}" y="50" width="86" height="40" rx="8" fill="{t['card_alt']}" stroke="{t['line_hi']}" stroke-width="1.1"/>
+      <rect class="sg" x="{cx - 43}" y="50" width="86" height="40" rx="8" fill="none" stroke="{col}" stroke-width="1.7" style="animation-delay:{delay:.2f}s"/>
+      <circle cx="{cx - 30}" cy="64" r="2.7" fill="{col}"/>
+      <text x="{cx + 4}" y="67.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="{t['text']}">{escape(title)}</text>
+      <text x="{cx}" y="81.5" text-anchor="middle" class="mono" font-size="8.0" fill="{t['muted']}">{escape(sub)}</text>
+      <circle cx="{cx}" cy="104" r="3" fill="{t['bg']}" stroke="{col}" stroke-width="1.3"/>
+    </g>''')
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="880" height="160" viewBox="0 0 880 160" fill="none" role="img" aria-label="Animated DevSecOps Delivery Pipeline">
+  <defs>
+    <linearGradient id="pRail" x1="64" y1="104" x2="813" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="{t['cyan']}"/>
+      <stop offset="35%" stop-color="{t['amber']}"/>
+      <stop offset="70%" stop-color="{t['emerald']}"/>
+      <stop offset="100%" stop-color="{t['violet']}"/>
+    </linearGradient>
+    <filter id="pg" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .mono {{ font-family: {F_MONO}; }}
+      @keyframes gateLit {{ 0%, 82%, 100% {{ opacity: 0.14; }} 12%, 22% {{ opacity: 1; }} }}
+      @keyframes liveBlink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
+      @keyframes dashMove {{ to {{ stroke-dashoffset: -24; }} }}
+      .sg {{ animation: gateLit 4.2s ease-in-out infinite; }}
+      .led {{ animation: liveBlink 1.6s ease-in-out infinite; }}
+      .bus {{ stroke-dasharray: 4 4; animation: dashMove 1.4s linear infinite; }}
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="159" rx="12" fill="{t['bg']}" stroke="{t['line_hi']}" stroke-width="1"/>
+  <circle class="led" cx="22" cy="24" r="3.6" fill="{t['emerald']}"/>
+  <text x="33" y="27.5" class="mono" font-size="10" font-weight="700" letter-spacing="1.1" fill="{t['text']}">DEVSECOPS DELIVERY PIPELINE</text>
+  <text x="858" y="27.5" text-anchor="end" class="mono" font-size="9.0" fill="{t['emerald']}">SECURITY-GATED · 0 CRITICAL · 0 DRIFT</text>
+  <line x1="16" y1="38" x2="864" y2="38" stroke="{t['line']}" stroke-width="1"/>
+
+  <line x1="64" y1="104" x2="813" y2="104" stroke="{t['line_hi']}" stroke-width="2.4"/>
+  <line x1="64" y1="104" x2="813" y2="104" stroke="url(#pRail)" stroke-width="1.8" class="bus" opacity="0.9"/>
+
+  {''.join(nodes)}
+
+  <circle r="4.6" fill="{t['cyan']}" filter="url(#pg)"><animateMotion dur="4.2s" repeatCount="indefinite" path="M 64 104 L 813 104"/></circle>
+  <circle r="3.6" fill="{t['emerald']}" filter="url(#pg)"><animateMotion dur="4.2s" keyPoints="0.5;1;0;0.5" keyTimes="0;0.5;0.5;1" calcMode="linear" repeatCount="indefinite" path="M 64 104 L 813 104"/></circle>
+
+  <rect x="16" y="121" width="848" height="26" rx="7" fill="{t['card']}" stroke="{t['line']}" stroke-width="0.9"/>
+  <text x="28" y="137.5" class="mono" font-size="9" fill="{t['emerald']}">● iam-mfa: hardened</text>
+  <text x="168" y="137.5" class="mono" font-size="9" fill="{t['amber']}">● trivy/zap: clean</text>
+  <text x="302" y="137.5" class="mono" font-size="9" fill="{t['cyan']}">● argocd: healthy</text>
+  <text x="434" y="137.5" class="mono" font-size="9" fill="{t['violet']}">● loki: streaming</text>
+  <text x="852" y="137.5" text-anchor="end" class="mono" font-size="9" fill="{t['text2']}">deploys: 15m → &lt;2m  ·  finops: $256 saved</text>
 </svg>'''
 
 
 def main():
-    # Remove all old multi-card SVGs cleanly
     for old in OUT_DIR.glob("*.svg"):
         old.unlink()
     for name, t in THEMES.items():
-        (OUT_DIR / f"profile-{name}.svg").write_text(build_profile_svg(t), encoding="utf-8")
-    print(f"Generated {len(list(OUT_DIR.glob('*.svg')))} unified SVGs in {OUT_DIR}")
+        (OUT_DIR / f"intro-{name}.svg").write_text(build_intro(t), encoding="utf-8")
+        (OUT_DIR / f"dr-failover-{name}.svg").write_text(build_dr_failover(t), encoding="utf-8")
+        (OUT_DIR / f"devsecops-pipeline-{name}.svg").write_text(build_pipeline(t), encoding="utf-8")
+    print(f"Generated {len(list(OUT_DIR.glob('*.svg')))} SVGs in {OUT_DIR}")
 
 
 if __name__ == "__main__":

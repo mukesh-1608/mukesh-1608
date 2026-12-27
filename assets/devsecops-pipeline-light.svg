@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="160" viewBox="0 0 880 160" fill="none" role="img" aria-label="Animated DevSecOps Delivery Pipeline">
+  <defs>
+    <linearGradient id="pRail" x1="64" y1="104" x2="813" y2="104" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="35%" stop-color="#d97706"/>
+      <stop offset="70%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="pg" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+      @keyframes gateLit { 0%, 82%, 100% { opacity: 0.14; } 12%, 22% { opacity: 1; } }
+      @keyframes liveBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      @keyframes dashMove { to { stroke-dashoffset: -24; } }
+      .sg { animation: gateLit 4.2s ease-in-out infinite; }
+      .led { animation: liveBlink 1.6s ease-in-out infinite; }
+      .bus { stroke-dasharray: 4 4; animation: dashMove 1.4s linear infinite; }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="879" height="159" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <circle class="led" cx="22" cy="24" r="3.6" fill="#059669"/>
+  <text x="33" y="27.5" class="mono" font-size="10" font-weight="700" letter-spacing="1.1" fill="#0f172a">DEVSECOPS DELIVERY PIPELINE</text>
+  <text x="858" y="27.5" text-anchor="end" class="mono" font-size="9.0" fill="#059669">SECURITY-GATED · 0 CRITICAL · 0 DRIFT</text>
+  <line x1="16" y1="38" x2="864" y2="38" stroke="#e2e8f0" stroke-width="1"/>
+
+  <line x1="64" y1="104" x2="813" y2="104" stroke="#cbd5e1" stroke-width="2.4"/>
+  <line x1="64" y1="104" x2="813" y2="104" stroke="url(#pRail)" stroke-width="1.8" class="bus" opacity="0.9"/>
+
+  
+    <g>
+      <line x1="64" y1="90" x2="64" y2="104" stroke="#0284c7" stroke-width="1.3" opacity="0.65"/>
+      <rect x="21" y="50" width="86" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+      <rect class="sg" x="21" y="50" width="86" height="40" rx="8" fill="none" stroke="#0284c7" stroke-width="1.7" style="animation-delay:0.00s"/>
+      <circle cx="34" cy="64" r="2.7" fill="#0284c7"/>
+      <text x="68" y="67.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#0f172a">CODE</text>
+      <text x="64" y="81.5" text-anchor="middle" class="mono" font-size="8.0" fill="#64748b">Git / PR</text>
+      <circle cx="64" cy="104" r="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+    </g>
+    <g>
+      <line x1="171" y1="90" x2="171" y2="104" stroke="#d97706" stroke-width="1.3" opacity="0.65"/>
+      <rect x="128" y="50" width="86" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+      <rect class="sg" x="128" y="50" width="86" height="40" rx="8" fill="none" stroke="#d97706" stroke-width="1.7" style="animation-delay:0.52s"/>
+      <circle cx="141" cy="64" r="2.7" fill="#d97706"/>
+      <text x="175" y="67.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#0f172a">GITLEAKS</text>
+      <text x="171" y="81.5" text-anchor="middle" class="mono" font-size="8.0" fill="#64748b">Secrets</text>
+      <circle cx="171" cy="104" r="3" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+    </g>
+    <g>
+      <line x1="278" y1="90" x2="278" y2="104" stroke="#d97706" stroke-width="1.3" opacity="0.65"/>
+      <rect x="235" y="50" width="86" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+      <rect class="sg" x="235" y="50" width="86" height="40" rx="8" fill="none" stroke="#d97706" stroke-width="1.7" style="animation-delay:1.04s"/>
+      <circle cx="248" cy="64" r="2.7" fill="#d97706"/>
+      <text x="282" y="67.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#0f172a">TRIVY</text>
+      <text x="278" y="81.5" text-anchor="middle" class="mono" font-size="8.0" fill="#64748b">CVE Scan</text>
+      <circle cx="278" cy="104" r="3" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+    </g>
+    <g>
+      <line x1="385" y1="90" x2="385" y2="104" stroke="#d97706" stroke-width="1.3" opacity="0.65"/>
+      <rect x="342" y="50" width="86" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+      <rect class="sg" x="342" y="50" width="86" height="40" rx="8" fill="none" stroke="#d97706" stroke-width="1.7" style="animation-delay:1.56s"/>
+      <circle cx="355" cy="64" r="2.7" fill="#d97706"/>
+      <text x="389" y="67.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#0f172a">OWASP</text>
+      <text x="385" y="81.5" text-anchor="middle" class="mono" font-size="8.0" fill="#64748b">DAST/Dep</text>
+      <circle cx="385" cy="104" r="3" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+    </g>
+    <g>
+      <line x1="492" y1="90" x2="492" y2="104" stroke="#0284c7" stroke-width="1.3" opacity="0.65"/>
+      <rect x="449" y="50" width="86" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+      <rect class="sg" x="449" y="50" width="86" height="40" rx="8" fill="none" stroke="#0284c7" stroke-width="1.7" style="animation-delay:2.08s"/>
+      <circle cx="462" cy="64" r="2.7" fill="#0284c7"/>
+      <text x="496" y="67.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#0f172a">ECR</text>
+      <text x="492" y="81.5" text-anchor="middle" class="mono" font-size="8.0" fill="#64748b">Registry</text>
+      <circle cx="492" cy="104" r="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.3"/>
+    </g>
+    <g>
+      <line x1="599" y1="90" x2="599" y2="104" stroke="#059669" stroke-width="1.3" opacity="0.65"/>
+      <rect x="556" y="50" width="86" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+      <rect class="sg" x="556" y="50" width="86" height="40" rx="8" fill="none" stroke="#059669" stroke-width="1.7" style="animation-delay:2.60s"/>
+      <circle cx="569" cy="64" r="2.7" fill="#059669"/>
+      <text x="603" y="67.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#0f172a">ARGO CD</text>
+      <text x="599" y="81.5" text-anchor="middle" class="mono" font-size="8.0" fill="#64748b">GitOps</text>
+      <circle cx="599" cy="104" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+    </g>
+    <g>
+      <line x1="706" y1="90" x2="706" y2="104" stroke="#059669" stroke-width="1.3" opacity="0.65"/>
+      <rect x="663" y="50" width="86" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+      <rect class="sg" x="663" y="50" width="86" height="40" rx="8" fill="none" stroke="#059669" stroke-width="1.7" style="animation-delay:3.12s"/>
+      <circle cx="676" cy="64" r="2.7" fill="#059669"/>
+      <text x="710" y="67.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#0f172a">EKS / ECS</text>
+      <text x="706" y="81.5" text-anchor="middle" class="mono" font-size="8.0" fill="#64748b">Runtime</text>
+      <circle cx="706" cy="104" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+    </g>
+    <g>
+      <line x1="813" y1="90" x2="813" y2="104" stroke="#7c3aed" stroke-width="1.3" opacity="0.65"/>
+      <rect x="770" y="50" width="86" height="40" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.1"/>
+      <rect class="sg" x="770" y="50" width="86" height="40" rx="8" fill="none" stroke="#7c3aed" stroke-width="1.7" style="animation-delay:3.64s"/>
+      <circle cx="783" cy="64" r="2.7" fill="#7c3aed"/>
+      <text x="817" y="67.5" text-anchor="middle" class="mono" font-size="9.4" font-weight="700" fill="#0f172a">OBSERVE</text>
+      <text x="813" y="81.5" text-anchor="middle" class="mono" font-size="8.0" fill="#64748b">Loki+SNS</text>
+      <circle cx="813" cy="104" r="3" fill="#ffffff" stroke="#7c3aed" stroke-width="1.3"/>
+    </g>
+
+  <circle r="4.6" fill="#0284c7" filter="url(#pg)"><animateMotion dur="4.2s" repeatCount="indefinite" path="M 64 104 L 813 104"/></circle>
+  <circle r="3.6" fill="#059669" filter="url(#pg)"><animateMotion dur="4.2s" keyPoints="0.5;1;0;0.5" keyTimes="0;0.5;0.5;1" calcMode="linear" repeatCount="indefinite" path="M 64 104 L 813 104"/></circle>
+
+  <rect x="16" y="121" width="848" height="26" rx="7" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9"/>
+  <text x="28" y="137.5" class="mono" font-size="9" fill="#059669">● iam-mfa: hardened</text>
+  <text x="168" y="137.5" class="mono" font-size="9" fill="#d97706">● trivy/zap: clean</text>
+  <text x="302" y="137.5" class="mono" font-size="9" fill="#0284c7">● argocd: healthy</text>
+  <text x="434" y="137.5" class="mono" font-size="9" fill="#7c3aed">● loki: streaming</text>
+  <text x="852" y="137.5" text-anchor="end" class="mono" font-size="9" fill="#475569">deploys: 15m → &lt;2m  ·  finops: $256 saved</text>
+</svg>
