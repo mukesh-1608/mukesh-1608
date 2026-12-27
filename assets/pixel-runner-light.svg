@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="110" viewBox="0 0 880 110" fill="none" role="img" aria-label="Animated 16-bit Pixel CI/CD Runner">
+  <defs>
+    <linearGradient id="pxBg" x1="0" y1="0" x2="0" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#f0f9ff"/>
+    </linearGradient>
+    <clipPath id="prClip"><rect x="1" y="1" width="878" height="108" rx="12"/></clipPath>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+      @keyframes runAcross { 0% { transform: translateX(20px); } 100% { transform: translateX(808px); } }
+      @keyframes bob { 0%, 100% { transform: translateY(48px); } 50% { transform: translateY(43px); } }
+      @keyframes gg { 0%, 75%, 100% { opacity: 0.62; } 12%, 24% { opacity: 1; } }
+      @keyframes tw { 0%, 100% { opacity: 0.9; } 50% { opacity: 0.25; } }
+      @keyframes cld { from { transform: translateX(-60px); } to { transform: translateX(920px); } }
+      .run { animation: runAcross 8.6s linear infinite; }
+      .bob { animation: bob 0.36s steps(2) infinite; }
+      .gg { animation: gg 8.6s ease-in-out infinite; }
+      .tw { animation: tw 2.4s ease-in-out infinite; }
+      .cld { animation: cld 26s linear infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#prClip)" shape-rendering="crispEdges">
+    <rect width="880" height="110" fill="url(#pxBg)"/>
+    <!-- Subtle pixel mountain silhouettes -->
+    <polygon points="0,92 80,46 160,92" fill="#bae6fd" opacity="0.7"/>
+    <polygon points="180,92 280,42 380,92" fill="#bae6fd" opacity="0.55"/>
+    <polygon points="480,92 590,40 700,92" fill="#bae6fd" opacity="0.65"/>
+    <polygon points="680,92 780,50 880,92" fill="#bae6fd" opacity="0.55"/>
+
+    <!-- Twinkling pixel stars -->
+    <g class="tw"><rect x="46" y="16" width="4" height="4" fill="#0284c7"/><rect x="292" y="14" width="3" height="3" fill="#0284c7"/><rect x="566" y="18" width="4" height="4" fill="#0284c7"/><rect x="714" y="14" width="3" height="3" fill="#059669"/></g>
+    <!-- Drifting tiny pixel cloud -->
+    <g class="cld" opacity="0.22"><rect x="40" y="24" width="42" height="8" fill="#ffffff"/><rect x="50" y="18" width="22" height="6" fill="#ffffff"/></g>
+
+    <!-- Security & Delivery Checkpoint Gates -->
+    <g class="gg" style="animation-delay:0.00s"><rect x="113" y="36" width="10" height="56" fill="#d97706"/><rect x="109" y="32" width="18" height="6" fill="#d97706"/><text x="118" y="24" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#d97706">CODE</text></g><g class="gg" style="animation-delay:1.15s"><rect x="239" y="36" width="10" height="56" fill="#ef4444"/><rect x="235" y="32" width="18" height="6" fill="#ef4444"/><text x="244" y="24" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#ef4444">GITLEAKS</text></g><g class="gg" style="animation-delay:2.30s"><rect x="367" y="36" width="10" height="56" fill="#0284c7"/><rect x="363" y="32" width="18" height="6" fill="#0284c7"/><text x="372" y="24" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#0284c7">TRIVY</text></g><g class="gg" style="animation-delay:3.45s"><rect x="495" y="36" width="10" height="56" fill="#d97706"/><rect x="491" y="32" width="18" height="6" fill="#d97706"/><text x="500" y="24" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#d97706">OWASP</text></g><g class="gg" style="animation-delay:4.60s"><rect x="623" y="36" width="10" height="56" fill="#7c3aed"/><rect x="619" y="32" width="18" height="6" fill="#7c3aed"/><text x="628" y="24" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#7c3aed">ARGO CD</text></g><g class="gg" style="animation-delay:5.75s"><rect x="737" y="36" width="10" height="56" fill="#0284c7"/><rect x="733" y="32" width="18" height="6" fill="#0284c7"/><text x="742" y="24" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#0284c7">EKS/ECS</text></g>
+
+    <!-- Final MFA Flag Finish Line -->
+    <g>
+      <rect x="826" y="34" width="10" height="58" fill="#059669"/>
+      <rect x="826" y="34" width="34" height="18" fill="#059669"/>
+      <rect x="832" y="39" width="22" height="8" fill="#ffffff"/>
+      <text x="843" y="24" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#059669">MFA ✓</text>
+    </g>
+
+    <!-- Ground turf & earth -->
+    <rect x="0" y="92" width="880" height="7" fill="#059669"/>
+    <rect x="0" y="92" width="880" height="2" fill="#34d399"/>
+    <rect x="0" y="99" width="880" height="11" fill="#cbd5e1"/>
+
+    <!-- Walking Cloud Engineer -->
+    <g class="run"><g class="bob"><rect x="0" y="0" width="16" height="6" fill="#d97706"/><rect x="-2" y="4" width="20" height="4" fill="#b45309"/><rect x="2" y="8" width="12" height="10" fill="#fdba74"/><rect x="9" y="10" width="4" height="4" fill="#0f172a"/><rect x="0" y="18" width="16" height="16" fill="#0f172a"/><rect x="4" y="22" width="8" height="6" fill="#0284c7"/><rect x="16" y="20" width="10" height="8" fill="#f8fafc"/><rect x="18" y="22" width="6" height="4" fill="#059669"/><rect x="2" y="34" width="5" height="10" fill="#1e293b"/><rect x="9" y="34" width="5" height="10" fill="#1e293b"/></g></g>
+  </g>
+  <rect x="1" y="1" width="878" height="108" rx="12" stroke="#94a3b8" stroke-width="1.2" fill="none"/>
+</svg>

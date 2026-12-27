@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="156" viewBox="0 0 432 156" fill="none" role="img" aria-label="RBQM DASHBOARD">
+  <defs>
+    <radialGradient id="cg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(382 32) scale(120 80)">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; }
+      @keyframes rot { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+      @keyframes pDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-2.5px); } }
+      .spin { transform-origin: 20px 20px; animation: rot 9s linear infinite; }
+      .p-dot { animation: pDot 1.9s ease-in-out infinite; }
+      .flt { animation: floatY 3.2s ease-in-out infinite; }
+    </style>
+  </defs>
+  <rect x="0.5" y="0.5" width="431" height="155" rx="12" fill="#0d1117" stroke="#2d3c52" stroke-width="1"/>
+  <rect x="1" y="1" width="430" height="154" rx="11" fill="url(#cg)"/>
+  <rect x="18" y="0.5" width="60" height="2.6" rx="1.3" fill="#a78bfa"/>
+
+  <g transform="translate(372, 16)">
+    <rect width="40" height="40" rx="10" fill="#2e1065" stroke="#a78bfa" stroke-width="1" opacity="0.95"/>
+    <g class="flt"><path d="M20 9l2.6 7.4L30 19l-7.4 2.6L20 29l-2.6-7.4L10 19l7.4-2.6L20 9z" fill="#a78bfa"/></g><circle class="p-dot" cx="30" cy="11" r="2" fill="#38bdf8"/>
+  </g>
+
+  <text x="20" y="29" class="mono" font-size="9.4" font-weight="700" letter-spacing="0.9" fill="#a78bfa">● ENTERPRISE AI · RAG + SQL</text>
+  <text x="20" y="56" class="sans" font-size="18.5" font-weight="800" letter-spacing="-0.3" fill="#f0f6fc">RBQM DASHBOARD</text>
+  <text x="20" y="80" class="sans" font-size="11.4" fill="#a3b5ca">26 CDISC SDTM datasets (59.7k rows), composite risk &amp; DCI engine,</text>
+  <text x="20" y="97" class="sans" font-size="11.4" fill="#a3b5ca">Bedrock Claude 3 + ChromaDB RAG + LangChain SQL Agent.</text>
+
+  <line x1="20" y1="114" x2="412" y2="114" stroke="#1f2a3a" stroke-width="1"/>
+  <text x="20" y="137" class="mono" font-size="9.4" fill="#64748b">Bedrock · ChromaDB · RDS</text>
+  <rect x="306" y="122" width="106" height="22" rx="11" fill="#2e1065" stroke="#a78bfa" stroke-width="0.9"/>
+  <text x="359" y="136.5" text-anchor="middle" class="mono" font-size="9.1" font-weight="700" fill="#a78bfa">59.7k rows ↗</text>
+</svg>
