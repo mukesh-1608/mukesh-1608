@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="44" viewBox="0 0 880 44" fill="none" role="img" aria-label="Footer Banner">
+  <defs>
+    <style>
+      .mono{font-family:'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace;}
+      @keyframes sw{0%{transform:translateX(-220px)}100%{transform:translateX(900px)}}
+      .sw{animation:sw 4.6s linear infinite}
+    </style>
+    <clipPath id="fc"><rect width="880" height="44"/></clipPath>
+  </defs>
+  <g clip-path="url(#fc)">
+    <rect width="880" height="44" fill="#0d0e11" stroke="#2c2f36"/>
+    <text x="440" y="22" text-anchor="middle" class="mono" font-size="8.6" letter-spacing="0.7" fill="#9ca3af">DEVSECOPS STACK: AWS · AZURE · OCI · KUBERNETES · TERRAFORM · ARGO CD · TRIVY · GITLEAKS · OWASP · LOKI · BEDROCK · GEMINI</text>
+    <rect y="35" width="880" height="9" fill="#e63946"/>
+    <rect class="sw" y="35" width="160" height="9" fill="#f2efe9" opacity="0.35"/>
+  </g>
+</svg>
