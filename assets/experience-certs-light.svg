@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="278" viewBox="0 0 880 278" fill="none" role="img" aria-label="Animated Experience Timeline, Certifications and Achievements">
+  <defs>
+    <clipPath id="ecClip"><rect x="0.5" y="0.5" width="879" height="277" rx="12"/></clipPath>
+    <clipPath id="cg1"><rect x="0" y="0" width="182" height="44" rx="7"/></clipPath>
+    <filter id="ef" x="-90%" y="-90%" width="280%" height="280%">
+      <feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+      @keyframes dash { to { stroke-dashoffset: -24; } }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+      @keyframes glint { 0% { transform: translateX(-80px) skewX(-20deg); } 100% { transform: translateX(460px) skewX(-20deg); } }
+      .tl { stroke-dasharray: 4 4; animation: dash 1.8s linear infinite; }
+      .now { animation: pulse 1.7s ease-in-out infinite; }
+      .gl { animation: glint 4.2s ease-in-out infinite; }
+    </style>
+  </defs>
+  <g clip-path="url(#ecClip)">
+    <rect width="880" height="278" fill="#ffffff"/>
+
+    <!-- LEFT: ANIMATED CAREER TIMELINE (ROLE-ONLY) -->
+    <text x="26" y="28" class="mono" font-size="10" font-weight="700" letter-spacing="1.1" fill="#0f172a">EXPERIENCE &amp; EDUCATION</text>
+    <text x="424" y="28" text-anchor="end" class="mono" font-size="8.6" fill="#64748b">ROLE-ONLY</text>
+    <line x1="22" y1="38" x2="424" y2="38" stroke="#e2e8f0"/>
+
+    <!-- Flowing vertical timeline rail (Education -> Freelance -> Full-Time) -->
+    <line x1="36" y1="74" x2="36" y2="232" stroke="#cbd5e1" stroke-width="2.4"/>
+    <line x1="36" y1="74" x2="36" y2="232" stroke="#059669" stroke-width="1.4" class="tl" opacity="0.8"/>
+    <circle r="4" fill="#059669" filter="url(#ef)"><animateMotion dur="3.6s" repeatCount="indefinite" path="M36 232 L36 74"/></circle>
+
+    <!-- Node 1: Present Full-Time DevOps -->
+    <circle class="now" cx="36" cy="76" r="6" fill="#059669" filter="url(#ef)"/>
+    <text x="54" y="76" class="sans" font-size="13.5" font-weight="700" fill="#0f172a">DevOps Engineer</text>
+    <rect x="172" y="63" width="66" height="17" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="0.7"/>
+    <text x="205" y="74.5" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" fill="#059669">FULL-TIME</text>
+    <text x="424" y="75" text-anchor="end" class="mono" font-size="8.8" fill="#64748b">10+ mos · Now</text>
+    <text x="54" y="94" class="sans" font-size="10.2" fill="#475569">Multi-region AWS DR, DevSecOps gates, IAM/MFA audit,</text>
+    <text x="54" y="108" class="sans" font-size="10.2" fill="#475569">StratosOps IDP, DevOps Agent &amp; RBQM AI platform.</text>
+
+    <!-- Node 2: Freelance DevOps -->
+    <circle cx="36" cy="154" r="5" fill="#d97706"/>
+    <text x="54" y="155" class="sans" font-size="13.5" font-weight="700" fill="#0f172a">Freelance DevOps Engineer</text>
+    <text x="424" y="154" text-anchor="end" class="mono" font-size="8.8" fill="#64748b">6 mos · 2025–26</text>
+    <text x="54" y="173" class="sans" font-size="10.2" fill="#475569">Containerized healthcare OCR on ECS + Textract + Bedrock,</text>
+    <text x="54" y="187" class="sans" font-size="10.2" fill="#475569">cutting PDF time 30m → 30s (98%) across 1,000+ records.</text>
+
+    <!-- Node 3: VIT Bhopal -->
+    <circle cx="36" cy="230" r="5" fill="#7c3aed"/>
+    <text x="54" y="231" class="sans" font-size="13.5" font-weight="700" fill="#0f172a">VIT Bhopal</text>
+    <rect x="134" y="218" width="60" height="17" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="0.7"/>
+    <text x="164" y="229.5" text-anchor="middle" class="mono" font-size="7.6" font-weight="700" fill="#7c3aed">8.7 CGPA</text>
+    <text x="424" y="230" text-anchor="end" class="mono" font-size="8.8" fill="#64748b">2022 – 2026</text>
+    <text x="54" y="249" class="sans" font-size="10.2" fill="#475569">B.Tech CSE — Cybersecurity &amp; Digital Forensics</text>
+
+    <line x1="444" y1="18" x2="444" y2="260" stroke="#e2e8f0"/>
+
+    <!-- RIGHT: SHIMMERING CERTIFICATIONS + ACHIEVEMENTS & CODEVITA #259 -->
+    <g transform="translate(466, 0)">
+      <text x="0" y="28" class="mono" font-size="10" font-weight="700" letter-spacing="1.1" fill="#0f172a">CERTIFICATIONS &amp; ACHIEVEMENTS</text>
+      <text x="388" y="28" text-anchor="end" class="mono" font-size="8.6" fill="#0284c7">CREDLY</text>
+      <line x1="0" y1="38" x2="388" y2="38" stroke="#e2e8f0"/>
+
+      <!-- 2x2 Shimmering Cert Chips -->
+      <clipPath id="certSweep"><rect x="0" y="50" width="388" height="96" rx="8"/></clipPath>
+      <g>
+        <rect x="0" y="50" width="188" height="44" rx="7" fill="#f8fafc" stroke="#0284c7" stroke-width="0.9"/>
+        <text x="14" y="69" class="mono" font-size="10.4" font-weight="800" fill="#0284c7">AZ-104</text>
+        <text x="14" y="84" class="sans" font-size="9.4" fill="#475569">Azure Administrator (2026)</text>
+
+        <rect x="200" y="50" width="188" height="44" rx="7" fill="#f8fafc" stroke="#d97706" stroke-width="0.9"/>
+        <text x="214" y="69" class="mono" font-size="10.4" font-weight="800" fill="#d97706">OCI PRO</text>
+        <text x="214" y="84" class="sans" font-size="9.4" fill="#475569">Architect &amp; DevOps (2025)</text>
+
+        <rect x="0" y="102" width="188" height="44" rx="7" fill="#f8fafc" stroke="#7c3aed" stroke-width="0.9"/>
+        <text x="14" y="121" class="mono" font-size="10" font-weight="800" fill="#7c3aed">SC-900 · AZ-900</text>
+        <text x="14" y="136" class="sans" font-size="9.4" fill="#475569">Security &amp; Cloud (2026)</text>
+
+        <rect x="200" y="102" width="188" height="44" rx="7" fill="#f8fafc" stroke="#059669" stroke-width="0.9"/>
+        <text x="214" y="121" class="mono" font-size="10.4" font-weight="800" fill="#059669">AWS CCP</text>
+        <text x="214" y="136" class="sans" font-size="9.4" fill="#475569">Cloud Practitioner (2025)</text>
+
+        <!-- Single subtle diagonal glint sweeping across all 4 certs -->
+        <g clip-path="url(#certSweep)">
+          <rect class="gl" x="0" y="42" width="38" height="114" fill="#0284c7" opacity="0.10"/>
+        </g>
+      </g>
+
+      <line x1="0" y1="162" x2="388" y2="162" stroke="#e2e8f0"/>
+
+      <!-- Achievements & CodeVita #259 -->
+      <g transform="translate(4, 180)">
+        <circle class="now" cx="4" cy="-3" r="3" fill="#d97706"/>
+        <text x="16" y="1" class="mono" font-size="9.8" font-weight="800" fill="#d97706">#259 Global</text>
+        <text x="114" y="1" class="sans" font-size="10.2" fill="#0f172a">TCS CodeVita Season 13</text>
+
+        <circle cx="4" cy="19" r="2.6" fill="#059669"/>
+        <text x="16" y="23" class="mono" font-size="9.4" font-weight="700" fill="#059669">Top 10 / 600</text>
+        <text x="114" y="23" class="sans" font-size="10" fill="#475569">Operation Trinetra Cybersec</text>
+
+        <circle cx="4" cy="40" r="2.6" fill="#0284c7"/>
+        <text x="16" y="44" class="mono" font-size="9.4" font-weight="700" fill="#0284c7">Top 25 / 3.5k+</text>
+        <text x="114" y="44" class="sans" font-size="10" fill="#475569">aOS Buildathon (RWA)</text>
+
+        <circle cx="4" cy="61" r="2.6" fill="#7c3aed"/>
+        <text x="16" y="65" class="mono" font-size="9.4" font-weight="700" fill="#7c3aed">Top 100 / 5k+</text>
+        <text x="114" y="65" class="sans" font-size="10" fill="#475569">BlockDAG Hackathon</text>
+
+        <circle cx="4" cy="82" r="2.6" fill="#475569"/>
+        <text x="16" y="86" class="mono" font-size="9.2" font-weight="700" fill="#0f172a">Guinness Record</text>
+        <text x="122" y="86" class="sans" font-size="10" fill="#64748b">104,708-cup mosaic contributor</text>
+      </g>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="277" rx="12" stroke="#cbd5e1" fill="none"/>
+</svg>

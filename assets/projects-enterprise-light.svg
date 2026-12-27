@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="336" viewBox="0 0 880 336" fill="none" role="img" aria-label="Animated Enterprise and Platform Builds">
+  <defs>
+    <clipPath id="peClip"><rect x="0.5" y="0.5" width="879" height="335" rx="12"/></clipPath>
+    <filter id="mg" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+      @keyframes dash { to { stroke-dashoffset: -20; } }
+      @keyframes bar21 { 0% { width: 28px; } 68%, 85% { width: 268px; } 100% { width: 28px; } }
+      @keyframes waveMv { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+      @keyframes scanX { 0% { transform: translateX(0); opacity: 0; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { transform: translateX(258px); opacity: 0; } }
+      @keyframes gateBeat { 0%, 100% { opacity: 0.72; } 50% { opacity: 1; } }
+      @keyframes led { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+      .fl { stroke-dasharray: 4 4; animation: dash 1.2s linear infinite; }
+      .b21 { animation: bar21 4.8s ease-in-out infinite; }
+      .wv { animation: waveMv 3.2s linear infinite; }
+      .scx { animation: scanX 3.4s ease-in-out infinite; }
+      .gb { animation: gateBeat 2s ease-in-out infinite; }
+      .ld { animation: led 1.7s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#peClip)">
+    <rect width="880" height="336" fill="#ffffff"/>
+    <circle class="ld" cx="22" cy="24" r="3.4" fill="#0284c7"/>
+    <text x="33" y="27.5" class="mono" font-size="10" font-weight="700" letter-spacing="1.1" fill="#0f172a">ENTERPRISE &amp; PLATFORM BUILDS</text>
+    <text x="858" y="27.5" text-anchor="end" class="mono" font-size="8.8" fill="#64748b">ANONYMIZED · LIVE SYSTEM SCHEMATICS</text>
+    <line x1="16" y1="38" x2="864" y2="38" stroke="#e2e8f0"/>
+
+    <!-- Vertical / Horizontal crosshair dividers (no nested SaaS card bloat!) -->
+    <line x1="440" y1="48" x2="440" y2="322" stroke="#e2e8f0"/>
+    <line x1="22" y1="186" x2="858" y2="186" stroke="#e2e8f0"/>
+
+    <!-- 01 · DEVOPS AGENT (Top Left) -->
+    <g transform="translate(26, 54)">
+      <text x="0" y="14" class="mono" font-size="8.8" font-weight="700" fill="#7c3aed">01 · AGENTIC AI  ·  663 TESTS</text>
+      <text x="0" y="36" class="sans" font-size="16" font-weight="800" fill="#0f172a">DevOps Agent</text>
+      <text x="0" y="53" class="sans" font-size="10.4" fill="#475569">82 files · 92.7k LOC · 93 APIs · 32 tools · 28-FSM · 7-layer guardrails</text>
+      <!-- Mini Live Dual-Agent Separation Schematic -->
+      <rect x="0" y="68" width="122" height="44" rx="6" fill="#f8fafc" stroke="#0284c7" stroke-width="1.2"/>
+      <text x="61" y="87" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#0284c7">INFRA AGENT</text>
+      <text x="61" y="100" text-anchor="middle" class="mono" font-size="7" fill="#64748b">No AWS Write</text>
+
+      <line x1="122" y1="90" x2="156" y2="90" stroke="#d97706" stroke-width="1.6" class="fl"/>
+      <circle r="3.2" fill="#0284c7" filter="url(#mg)"><animateMotion dur="2s" repeatCount="indefinite" path="M122 90 L156 90"/></circle>
+
+      <rect class="gb" x="156" y="72" width="76" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <text x="194" y="88" text-anchor="middle" class="mono" font-size="7.6" font-weight="800" fill="#d97706">STS GATE</text>
+      <text x="194" y="99" text-anchor="middle" class="mono" font-size="6.8" fill="#475569">HUMAN OK</text>
+
+      <line x1="232" y1="90" x2="266" y2="90" stroke="#059669" stroke-width="1.6" class="fl"/>
+      <circle r="3.2" fill="#059669" filter="url(#mg)"><animateMotion dur="2s" keyPoints="0.5;1;0;0.5" keyTimes="0;0.5;0.5;1" calcMode="linear" repeatCount="indefinite" path="M232 90 L266 90"/></circle>
+
+      <rect x="266" y="68" width="122" height="44" rx="6" fill="#f8fafc" stroke="#059669" stroke-width="1.2"/>
+      <text x="327" y="87" text-anchor="middle" class="mono" font-size="8.4" font-weight="700" fill="#059669">DEPLOY AGENT</text>
+      <text x="327" y="100" text-anchor="middle" class="mono" font-size="7" fill="#64748b">S3 Lock · 3-Way</text>
+    </g>
+
+    <!-- 02 · STRATOSOPS IDP (Top Right) -->
+    <g transform="translate(464, 54)">
+      <text x="0" y="14" class="mono" font-size="8.8" font-weight="700" fill="#d97706">02 · INTERNAL PLATFORM  ·  97% FASTER</text>
+      <text x="0" y="36" class="sans" font-size="16" font-weight="800" fill="#0f172a">StratosOps IDP</text>
+      <text x="0" y="53" class="sans" font-size="10.4" fill="#475569">21-step AWS bootstrap · Blast Radius teardown · SSL vault · Entra ID</text>
+      <!-- Mini Live 21-Step Progress Schematic -->
+      <rect x="0" y="68" width="388" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <text x="14" y="85" class="mono" font-size="7.8" fill="#d97706">STEP 01 → 21  ·  terraform apply + route53 + certbot</text>
+      <text x="374" y="85" text-anchor="end" class="mono" font-size="7.8" font-weight="700" fill="#059669">60m → 30s</text>
+      <rect x="14" y="95" width="268" height="6" rx="3" fill="#e2e8f0"/>
+      <rect class="b21" x="14" y="95" width="28" height="6" rx="3" fill="#d97706"/>
+      <rect x="294" y="92" width="80" height="12" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="0.7"/>
+      <text x="334" y="100.8" text-anchor="middle" class="mono" font-size="6.8" font-weight="700" fill="#059669">$256 SAVED</text>
+    </g>
+
+    <!-- 03 · RBQM DASHBOARD (Bottom Left) -->
+    <g transform="translate(26, 204)">
+      <text x="0" y="14" class="mono" font-size="8.8" font-weight="700" fill="#0284c7">03 · ENTERPRISE AI  ·  RAG + SQL</text>
+      <text x="0" y="36" class="sans" font-size="16" font-weight="800" fill="#0f172a">RBQM Dashboard</text>
+      <text x="0" y="53" class="sans" font-size="10.4" fill="#475569">26 CDISC SDTM datasets (59,706 rows) · DCI · Claude 3 + ChromaDB</text>
+      <!-- Mini Live KRI Scrolling Waveform Schematic -->
+      <rect x="0" y="68" width="388" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+      <clipPath id="wvc"><rect x="12" y="72" width="234" height="36"/></clipPath>
+      <g clip-path="url(#wvc)">
+        <g class="wv">
+          <path d="M0 94 L20 94 L30 78 L42 104 L52 84 L64 94 L80 94 L100 94 L110 78 L122 104 L132 84 L144 94 L160 94 L180 94 L190 78 L202 104 L212 84 L224 94 L240 94 L260 94 L270 78 L282 104 L292 84 L304 94 L320 94" stroke="#0284c7" stroke-width="1.8" fill="none"/>
+        </g>
+      </g>
+      <line x1="256" y1="76" x2="256" y2="104" stroke="#e2e8f0"/>
+      <text x="268" y="87" class="mono" font-size="7.8" font-weight="700" fill="#7c3aed">RAG + SQL ROUTER</text>
+      <text x="268" y="100" class="mono" font-size="7.2" fill="#64748b">CAPA Audit · Live</text>
+    </g>
+
+    <!-- 04 · AWS IAM & MFA SECURITY AUDIT (Bottom Right) -->
+    <g transform="translate(464, 204)">
+      <text x="0" y="14" class="mono" font-size="8.8" font-weight="700" fill="#059669">04 · CLOUD SECURITY  ·  100% ENFORCED</text>
+      <text x="0" y="36" class="sans" font-size="16" font-weight="800" fill="#0f172a">AWS IAM &amp; MFA Audit</text>
+      <text x="0" y="53" class="sans" font-size="10.4" fill="#475569">Account-wide IAM user review · MFA enforced · least-privilege fixed</text>
+      <!-- Mini Live Security Scanner Bar -->
+      <rect x="0" y="68" width="388" height="44" rx="6" fill="#f8fafc" stroke="#059669" stroke-width="1"/>
+      <rect class="scx" x="12" y="72" width="18" height="36" fill="#059669" opacity="0.22"/>
+      <g class="mono" font-size="7.8" font-weight="700">
+        <text x="16" y="94" fill="#475569">IAM USERS</text>
+        <text x="84" y="94" fill="#64748b">→</text>
+        <text x="104" y="94" fill="#d97706">MFA CHECK</text>
+        <text x="174" y="94" fill="#64748b">→</text>
+        <text x="194" y="94" fill="#0284c7">RBAC FIX</text>
+        <text x="256" y="94" fill="#64748b">→</text>
+      </g>
+      <rect x="282" y="80" width="92" height="20" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="0.8"/>
+      <text x="328" y="93" text-anchor="middle" class="mono" font-size="7.4" font-weight="800" fill="#059669">● HARDENED</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="335" rx="12" stroke="#cbd5e1" fill="none"/>
+</svg>

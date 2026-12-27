@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="248" viewBox="0 0 880 248" fill="none" role="img" aria-label="Public Repositories and Live Demos Ledger">
+  <defs>
+    <clipPath id="ppClip"><rect x="0.5" y="0.5" width="879" height="247" rx="12"/></clipPath>
+    <style>
+      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+      @keyframes pl { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      @keyframes sweep { 0% { transform: translateX(-180px); opacity: 0; } 20% { opacity: .6; } 80% { opacity: .6; } 100% { transform: translateX(900px); opacity: 0; } }
+      .pl { animation: pl 2.8s ease-in-out infinite; }
+      .sw { animation: sweep 5.5s linear infinite; }
+    </style>
+  </defs>
+  <g clip-path="url(#ppClip)">
+    <rect width="880" height="248" fill="#090d12"/>
+    <text x="24" y="27" class="mono" font-size="10" font-weight="700" letter-spacing="1.1" fill="#f8fafc">PUBLIC REPOSITORIES &amp; LIVE DEMOS</text>
+    <text x="856" y="27" text-anchor="end" class="mono" font-size="8.6" fill="#64748b">DIRECT LINKS BELOW ↓</text>
+    <line x1="16" y1="38" x2="864" y2="38" stroke="#1e2a38"/>
+    <rect class="sw" y="37" width="140" height="2" fill="#38bdf8"/>
+    <line x1="440" y1="48" x2="440" y2="234" stroke="#1e2a38"/>
+    
+    <g transform="translate(24, 52)">
+      <circle class="pl" cx="6" cy="11" r="3" fill="#10b981" style="animation-delay:0.0s"/>
+      <text x="18" y="14.5" class="sans" font-size="12.2" font-weight="700" fill="#f8fafc">ZeroTrust Chat</text>
+      <text x="400" y="14.5" text-anchor="end" class="mono" font-size="8.4" font-weight="700" fill="#10b981">Top 10/600</text>
+      <text x="18" y="31" class="sans" font-size="10.0" fill="#64748b">ZTA messaging · device risk engine · WebSockets</text>
+    </g>
+    <g transform="translate(456, 52)">
+      <circle class="pl" cx="6" cy="11" r="3" fill="#38bdf8" style="animation-delay:0.4s"/>
+      <text x="18" y="14.5" class="sans" font-size="12.2" font-weight="700" fill="#f8fafc">RxSync</text>
+      <text x="400" y="14.5" text-anchor="end" class="mono" font-size="8.4" font-weight="700" fill="#38bdf8">30m → 30s</text>
+      <text x="18" y="31" class="sans" font-size="10.0" fill="#64748b">AWS Textract + Google Gemini healthcare XML OCR</text>
+    </g>
+    <g transform="translate(24, 100)">
+      <circle class="pl" cx="6" cy="11" r="3" fill="#10b981" style="animation-delay:0.8s"/>
+      <text x="18" y="14.5" class="sans" font-size="12.2" font-weight="700" fill="#f8fafc">GitOps-ArgoCD</text>
+      <text x="400" y="14.5" text-anchor="end" class="mono" font-size="8.4" font-weight="700" fill="#10b981">15m → &lt;2m</text>
+      <text x="18" y="31" class="sans" font-size="10.0" fill="#64748b">Terraform EKS · Helm · HPA · Jenkins · Argo CD</text>
+    </g>
+    <g transform="translate(456, 100)">
+      <circle class="pl" cx="6" cy="11" r="3" fill="#f59e0b" style="animation-delay:1.2s"/>
+      <text x="18" y="14.5" class="sans" font-size="12.2" font-weight="700" fill="#f8fafc">LiveStocX</text>
+      <text x="400" y="14.5" text-anchor="end" class="mono" font-size="8.4" font-weight="700" fill="#f59e0b">Live Demo</text>
+      <text x="18" y="31" class="sans" font-size="10.0" fill="#64748b">BlockDAG RWA tokenization · fractional assets</text>
+    </g>
+    <g transform="translate(24, 148)">
+      <circle class="pl" cx="6" cy="11" r="3" fill="#a78bfa" style="animation-delay:1.6s"/>
+      <text x="18" y="14.5" class="sans" font-size="12.2" font-weight="700" fill="#f8fafc">Autonomous Dart Drone</text>
+      <text x="400" y="14.5" text-anchor="end" class="mono" font-size="8.4" font-weight="700" fill="#a78bfa">Computer Vision</text>
+      <text x="18" y="31" class="sans" font-size="10.0" fill="#64748b">YOLOv8 + OpenCV + pymavlink wildlife drone</text>
+    </g>
+    <g transform="translate(456, 148)">
+      <circle class="pl" cx="6" cy="11" r="3" fill="#38bdf8" style="animation-delay:2.0s"/>
+      <text x="18" y="14.5" class="sans" font-size="12.2" font-weight="700" fill="#f8fafc">ML Network IDS</text>
+      <text x="400" y="14.5" text-anchor="end" class="mono" font-size="8.4" font-weight="700" fill="#38bdf8">Security ML</text>
+      <text x="18" y="31" class="sans" font-size="10.0" fill="#64748b">ML log analyzer assisting SOC intrusion detection</text>
+    </g>
+    <g transform="translate(24, 196)">
+      <circle class="pl" cx="6" cy="11" r="3" fill="#f59e0b" style="animation-delay:2.4s"/>
+      <text x="18" y="14.5" class="sans" font-size="12.2" font-weight="700" fill="#f8fafc">Cloud Price Calculator</text>
+      <text x="400" y="14.5" text-anchor="end" class="mono" font-size="8.4" font-weight="700" fill="#f59e0b">FinOps Tool</text>
+      <text x="18" y="31" class="sans" font-size="10.0" fill="#64748b">Multi-service cloud cost estimator web app</text>
+    </g>
+    <g transform="translate(456, 196)">
+      <circle class="pl" cx="6" cy="11" r="3" fill="#10b981" style="animation-delay:2.8s"/>
+      <text x="18" y="14.5" class="sans" font-size="12.2" font-weight="700" fill="#f8fafc">FadeAway</text>
+      <text x="400" y="14.5" text-anchor="end" class="mono" font-size="8.4" font-weight="700" fill="#10b981">Firebase · CI/CD</text>
+      <text x="18" y="31" class="sans" font-size="10.0" fill="#64748b">Privacy-first auto-deleting chat application</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="247" rx="12" stroke="#2a3b4e" fill="none"/>
+</svg>
