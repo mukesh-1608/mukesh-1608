@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="316" viewBox="0 0 880 316" fill="none" role="img" aria-label="Live 12-Second Multi-Region DR Failover Simulation">
+  <defs>
+    <pattern id="fg" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#121a24" stroke-width="1"/>
+    </pattern>
+    <filter id="fgw" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="dc"><rect x="0.5" y="0.5" width="879" height="315" rx="12"/></clipPath>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+      @keyframes pState {
+        0%, 24%   { stroke: #10b981; fill: #062b22; }
+        28%, 63%  { stroke: #f59e0b;   fill: #331e05; }
+        69%, 100% { stroke: #10b981; fill: #062b22; }
+      }
+      @keyframes pLblOk  { 0%,24%{opacity:1} 27%,64%{opacity:0} 69%,100%{opacity:1} }
+      @keyframes pLblDeg { 0%,24%{opacity:0} 27%,64%{opacity:1} 69%,100%{opacity:0} }
+      @keyframes pRoute  { 0%,25%{opacity:1} 28%,64%{opacity:0.16} 69%,100%{opacity:1} }
+      @keyframes dRoute  { 0%,25%{opacity:0.18} 28%,66%{opacity:1} 70%,100%{opacity:0.18} }
+      @keyframes dBoxAnim {
+        0%, 25%   { stroke: #38bdf8; fill: #0d1720; }
+        28%, 66%  { stroke: #10b981; fill: #062b22; }
+        70%, 100% { stroke: #38bdf8; fill: #0d1720; }
+      }
+      @keyframes dStd { 0%,25%{opacity:1} 28%,66%{opacity:0} 70%,100%{opacity:1} }
+      @keyframes dAct { 0%,25%{opacity:0} 28%,66%{opacity:1} 70%,100%{opacity:0} }
+      @keyframes log1 { 0%,24%{opacity:1} 27%,100%{opacity:0} }
+      @keyframes log2 { 0%,25%{opacity:0} 28%,63%{opacity:1} 67%,100%{opacity:0} }
+      @keyframes log3 { 0%,64%{opacity:0} 68%,100%{opacity:1} }
+      @keyframes dash { to { stroke-dashoffset: -28; } }
+      .pBox { animation: pState 12s ease-in-out infinite; }
+      .pOk  { animation: pLblOk 12s ease-in-out infinite; }
+      .pDeg { animation: pLblDeg 12s ease-in-out infinite; }
+      .rP   { stroke-dasharray: 5 5; animation: dash 1.2s linear infinite, pRoute 12s ease-in-out infinite; }
+      .rD   { stroke-dasharray: 5 5; animation: dash 1.2s linear infinite, dRoute 12s ease-in-out infinite; }
+      .pktP { animation: pRoute 12s ease-in-out infinite; }
+      .pktD { animation: dRoute 12s ease-in-out infinite; }
+      .dBox { animation: dBoxAnim 12s ease-in-out infinite; }
+      .dStd { animation: dStd 12s ease-in-out infinite; }
+      .dAct { animation: dAct 12s ease-in-out infinite; }
+      .l1   { animation: log1 12s ease-in-out infinite; }
+      .l2   { animation: log2 12s ease-in-out infinite; }
+      .l3   { animation: log3 12s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <g clip-path="url(#dc)">
+    <rect width="880" height="316" fill="#090d12"/>
+    <rect width="880" height="316" fill="url(#fg)" opacity="0.85"/>
+
+    <text x="36" y="34" class="mono" font-size="9.2" font-weight="700" letter-spacing="1.4" fill="#38bdf8">CHAOS SIMULATION · 12s LIVE DR FAILOVER LOOP</text>
+    <text x="844" y="34" text-anchor="end" class="mono" font-size="8.8" fill="#64748b">AWS MULTI-REGION HA · 2h RTO / 24h RPO</text>
+
+    <!-- Users / WAF -->
+    <rect x="36" y="102" width="128" height="68" rx="9" fill="#0e1520" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="100" y="130" text-anchor="middle" class="mono" font-size="10" font-weight="800" fill="#f8fafc">USERS · WAF</text>
+    <text x="100" y="146" text-anchor="middle" class="mono" font-size="8" fill="#38bdf8">HTTPS / TLS 1.3</text>
+    <text x="100" y="159" text-anchor="middle" class="mono" font-size="7.4" fill="#64748b">0 DROPPED</text>
+
+    <!-- Route 53 -->
+    <line x1="164" y1="136" x2="236" y2="136" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="236" y="106" width="142" height="60" rx="8" fill="#0d1720" stroke="#64748b" stroke-width="1.4"/>
+    <text x="307" y="130" text-anchor="middle" class="mono" font-size="9.5" font-weight="800" fill="#f8fafc">ROUTE 53</text>
+    <text x="307" y="145" text-anchor="middle" class="mono" font-size="7.8" fill="#9fb0c4">HEALTH CHECK</text>
+    <text x="307" y="157" text-anchor="middle" class="mono" font-size="7.2" fill="#10b981">AUTO-FAILOVER</text>
+
+    <!-- Traffic Arcs & Synchronized Packets -->
+    <path class="rP" d="M378 124 C446 124 450 84 518 84" stroke="#10b981" stroke-width="2.4" fill="none"/>
+    <path class="rD" d="M378 148 C446 148 450 190 518 190" stroke="#10b981" stroke-width="2.4" fill="none"/>
+    <circle r="4" fill="#38bdf8" filter="url(#fgw)"><animateMotion dur="1.4s" repeatCount="indefinite" path="M164 136 L236 136"/></circle>
+    <circle class="pktP" r="3.8" fill="#10b981" filter="url(#fgw)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M378 124 C446 124 450 84 518 84"/></circle>
+    <circle class="pktD" r="3.8" fill="#10b981" filter="url(#fgw)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M378 148 C446 148 450 190 518 190"/></circle>
+
+    <!-- Primary Region -->
+    <rect class="pBox" x="518" y="52" width="326" height="66" rx="9" stroke-width="1.8"/>
+    <text x="538" y="78" class="mono" font-size="11" font-weight="800" fill="#f8fafc">ap-south-1 (Primary)</text>
+    <text x="826" y="78" text-anchor="end" class="mono pOk" font-size="8.8" font-weight="800" fill="#10b981">● HEALTHY</text>
+    <text x="826" y="78" text-anchor="end" class="mono pDeg" font-size="8.8" font-weight="800" fill="#f59e0b">▲ DEGRADED</text>
+    <text x="538" y="100" class="mono" font-size="8.4" fill="#9fb0c4">ALB · ECS Fargate · RDS Multi-AZ · CloudWatch + SNS</text>
+
+    <!-- DR Region -->
+    <rect class="dBox" x="518" y="156" width="326" height="66" rx="9" stroke-width="1.8"/>
+    <text x="538" y="182" class="mono" font-size="11" font-weight="800" fill="#f8fafc">ap-southeast-1 (DR)</text>
+    <text x="826" y="182" text-anchor="end" class="mono dStd" font-size="8.8" font-weight="800" fill="#38bdf8">● STANDBY SYNC</text>
+    <text x="826" y="182" text-anchor="end" class="mono dAct" font-size="8.8" font-weight="800" fill="#10b981">● ACTIVE TRAFFIC</text>
+    <text x="538" y="204" class="mono" font-size="8.4" fill="#9fb0c4">2h RTO / 24h RPO · Nightly Backup Replication · Route 53</text>
+
+    <!-- Synchronized Incident Log -->
+    <rect x="36" y="248" width="808" height="32" rx="6" fill="#0e1520" stroke="#1e2a38"/>
+    <text x="50" y="268" class="mono l1" font-size="9" fill="#10b981">[T+00s] PRIMARY HEALTHY — 100% traffic served by ap-south-1 · standby replication synced</text>
+    <text x="50" y="268" class="mono l2" font-size="9" fill="#f59e0b">[T+04s] FAULT DETECTED — Route 53 flipped active DNS to ap-southeast-1 · zero dropped requests</text>
+    <text x="50" y="268" class="mono l3" font-size="9" fill="#38bdf8">[T+09s] RECOVERED — ap-south-1 healthy · automated failback complete · SNS incident closed</text>
+  </g>
+  <rect x="0.5" y="0.5" width="879" height="315" rx="12" stroke="#2a3b4e" fill="none"/>
+</svg>
